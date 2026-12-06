@@ -8,38 +8,43 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#10243A',
-          light: '#1a3655',
-          dark: '#0a1825',
+          DEFAULT: '#0B1626',
+          light: '#152742',
+          dark: '#060D17',
+          muted: '#1E3352',
+        },
+        ivory: {
+          DEFAULT: '#FAF8F4',
+          warm: '#F3EFE6',
+          border: '#E5DFD3',
         },
         gold: {
-          DEFAULT: '#C6A15B',
-          light: '#d4b87a',
-          dark: '#a8864a',
+          DEFAULT: '#B89352',
+          light: '#CEAE74',
+          dark: '#96743A',
         },
-        soft: '#F4F6F8',
+        ink: {
+          DEFAULT: '#121E2E',
+          muted: '#526071',
+        },
+        soft: '#FAF8F4',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'slide-in-left': 'slideInLeft 0.6s ease-out',
+        'fade-in': 'fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'reveal-up': 'revealUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
+        revealUp: {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideInLeft: {
-          '0%': { opacity: '0', transform: 'translateX(-30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
         },
       },
     },

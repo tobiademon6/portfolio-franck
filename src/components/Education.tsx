@@ -1,101 +1,118 @@
-import { GraduationCap, Award, FileText, TrendingUp } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+
+const thesisDomains = [
+  'Étude de marché',
+  'Analyse financière',
+  'Faisabilité économique',
+  "Analyse de l'environnement",
+  'Structuration AGR',
+]
 
 export default function Education() {
   return (
-    <section id="parcours" className="section-padding bg-white">
+    <section id="parcours" className="section-padding bg-white border-b border-ivory-border">
       <div className="container-custom">
-        <div className="text-center mb-14">
-          <p className="section-subtitle">Formation</p>
-          <h2 className="section-title">Parcours académique</h2>
-          <div className="gold-line mx-auto" />
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          {/* Timeline item */}
-          <div className="relative pl-8 md:pl-0">
-            {/* Timeline line */}
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gold/30 -translate-x-1/2" />
-            
-            <div className="md:grid md:grid-cols-2 md:gap-12 items-start">
-              {/* Left - Date & Institution */}
-              <div className="md:text-right mb-6 md:mb-0 relative">
-                <div className="hidden md:flex absolute -right-6 top-2 w-4 h-4 rounded-full bg-gold border-4 border-white shadow-md" />
-                <div className="absolute -left-8 md:hidden top-2 w-4 h-4 rounded-full bg-gold border-4 border-white shadow-md" />
-                
-                <p className="text-gold font-semibold text-sm tracking-wide uppercase mb-1">Licence Professionnelle</p>
-                <h3 className="font-display text-xl font-semibold text-navy mb-2">
-                  Création d'entreprise et gestion des projets
-                </h3>
-                <p className="text-navy/70 font-medium">Institut universitaire Les Cours Sonou</p>
-                <p className="text-navy/50 text-sm">Abomey-Calavi, Bénin</p>
-              </div>
-
-              {/* Right - Details */}
-              <div className="bg-soft rounded-2xl p-6 md:p-8 border border-gray-100">
-                <h4 className="font-semibold text-navy mb-4 flex items-center gap-2">
-                  <Award size={20} className="text-gold" />
-                  Résultats valorisés
-                </h4>
-                
-                <div className="grid sm:grid-cols-3 gap-4 mb-6">
-                  <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-                    <p className="text-2xl font-bold text-navy">14,45</p>
-                    <p className="text-xs text-navy/60 mt-1">Moyenne L3 /20</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-                    <p className="text-2xl font-bold text-navy">TB</p>
-                    <p className="text-xs text-navy/60 mt-1">Mention soutenance</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-                    <p className="text-2xl font-bold text-navy">2<sup className="text-sm">e</sup></p>
-                    <p className="text-xs text-navy/60 mt-1">de promotion</p>
-                  </div>
-                </div>
-
-                {/* Mémoire */}
-                <div className="border-t border-gray-200 pt-5">
-                  <h4 className="font-semibold text-navy mb-3 flex items-center gap-2">
-                    <FileText size={18} className="text-gold" />
-                    Mémoire de licence
-                  </h4>
-                  <p className="text-navy/80 font-medium mb-3 italic">
-                    « Étude de faisabilité du projet d'élevage cunicole ELCUVERT à Abomey-Calavi »
-                  </p>
-                  <p className="text-sm text-navy/60 mb-4">
-                    Réalisation académique majeure structurée autour de l'étude de marché, 
-                    de l'analyse financière et de la faisabilité économique d'une activité génératrice de revenus.
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      'Étude de marché',
-                      'Analyse financière',
-                      'Faisabilité économique',
-                      'Analyse de l\'environnement',
-                      'Structuration AGR',
-                    ].map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 bg-navy/5 text-navy/70 text-xs font-medium rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Header */}
+          <div className="lg:col-span-4">
+            <p className="section-kicker">Formation</p>
+            <h2 className="section-title mb-4">Parcours académique</h2>
+            <div className="w-12 h-[1px] bg-gold mb-6" />
+            <p className="text-sm text-ink-muted leading-relaxed">
+              Une formation supérieure axée sur la structuration d&apos;entreprises, le pilotage de projets
+              et l&apos;évaluation économique des initiatives locales.
+            </p>
           </div>
 
-          {/* Additional note */}
-          <div className="mt-12 flex items-start gap-4 p-5 bg-navy/5 rounded-xl">
-            <GraduationCap size={24} className="text-gold flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="text-navy font-medium mb-1">Formation continue</p>
-              <p className="text-sm text-navy/70">
-                Ouvert aux certifications professionnelles et formations complémentaires en gestion de projets, 
-                suivi-évaluation et outils numériques. Section dédiée disponible plus bas.
-              </p>
+          {/* Right Monograph */}
+          <div className="lg:col-span-8">
+            <div className="border-t border-navy/15 pt-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                  Licence Professionnelle
+                </p>
+                <p className="text-xs text-ink-muted">
+                  Institut universitaire Les Cours Sonou · Abomey-Calavi, Bénin
+                </p>
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-navy leading-snug mb-8">
+                Création d&apos;entreprise et gestion des projets
+              </h3>
+
+              {/* Academic Distinctions — Clean Hairline Metrics */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-ivory-border divide-y sm:divide-y-0 sm:divide-x divide-ivory-border mb-10">
+                <div className="py-5 sm:pr-6">
+                  <p className="font-display text-3xl sm:text-4xl font-semibold text-navy tabular-nums">
+                    14,45<span className="text-lg text-ink-muted font-normal"> / 20</span>
+                  </p>
+                  <p className="text-xs text-ink-muted uppercase tracking-wider mt-1">
+                    Moyenne L3
+                  </p>
+                </div>
+                <div className="py-5 sm:px-6">
+                  <p className="font-display text-3xl sm:text-4xl font-semibold text-navy">
+                    Très Bien
+                  </p>
+                  <p className="text-xs text-ink-muted uppercase tracking-wider mt-1">
+                    Mention soutenance
+                  </p>
+                </div>
+                <div className="py-5 sm:pl-6">
+                  <p className="font-display text-3xl sm:text-4xl font-semibold text-navy tabular-nums">
+                    2<sup className="text-base">e</sup>
+                  </p>
+                  <p className="text-xs text-ink-muted uppercase tracking-wider mt-1">
+                    De promotion
+                  </p>
+                </div>
+              </div>
+
+              {/* Mémoire de licence */}
+              <div className="bg-ivory p-6 sm:p-8 border border-ivory-border">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                    Mémoire de licence
+                  </p>
+                  <a
+                    href="#projets"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold-dark transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Explorer le cas ELCUVERT
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+
+                <p className="font-display italic text-xl sm:text-2xl text-navy leading-snug mb-4">
+                  « Étude de faisabilité du projet d&apos;élevage cunicole ELCUVERT à Abomey-Calavi »
+                </p>
+
+                <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                  Réalisation académique majeure structurée autour de l&apos;étude de marché, de l&apos;analyse
+                  financière et de la faisabilité économique d&apos;une activité génératrice de revenus.
+                </p>
+
+                <p className="text-xs text-navy/75 font-medium">
+                  {thesisDomains.join(' · ')}
+                </p>
+              </div>
+
+              {/* Formation continue note */}
+              <div className="mt-8 pt-6 border-t border-ivory-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold text-navy">Formation continue</p>
+                  <p className="text-sm text-ink-muted mt-0.5">
+                    Ouvert aux certifications professionnelles et formations complémentaires en gestion de projets,
+                    suivi-évaluation et outils numériques.
+                  </p>
+                </div>
+                <a
+                  href="#formations"
+                  className="text-xs font-semibold uppercase tracking-wider text-gold-dark hover:text-navy transition-colors whitespace-nowrap shrink-0"
+                >
+                  Voir les certifications
+                </a>
+              </div>
             </div>
           </div>
         </div>

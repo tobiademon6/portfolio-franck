@@ -1,12 +1,12 @@
-import { Award, FileCheck, GraduationCap } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 const items = [
   {
     type: 'Diplôme',
     title: "Licence professionnelle en Création d'entreprise et gestion des projets",
     issuer: 'Institut universitaire Les Cours Sonou',
-    date: '',
-    note: 'Diplôme universitaire principal',
+    date: 'Formation supérieure principale',
+    note: 'Moyenne L3 : 14,45/20 · Mention Très Bien · 2e de promotion',
     pdf: '',
   },
   {
@@ -53,51 +53,68 @@ const items = [
 
 export default function Certifications() {
   return (
-    <section id="formations" className="section-padding bg-white">
+    <section id="formations" className="section-padding bg-white border-b border-ivory-border">
       <div className="container-custom">
-        <div className="text-center mb-14">
-          <p className="section-subtitle">Formation continue</p>
-          <h2 className="section-title">Formations & Certifications</h2>
-          <div className="gold-line mx-auto" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p className="section-kicker">Accréditations &amp; Formation continue</p>
+            <h2 className="section-title">Formations &amp; Certifications</h2>
+          </div>
+          <p className="text-sm text-ink-muted max-w-md leading-relaxed">
+            Diplôme universitaire et attestations vérifiables en gestion de projet, management produit et transition de programmes.
+          </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="border-t border-navy/15 divide-y divide-ivory-border">
           {items.map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-4 p-5 bg-soft rounded-xl border border-gray-100 hover:shadow-sm transition-all duration-300"
+              className="py-6 grid md:grid-cols-12 gap-4 items-center transition-colors duration-150 hover:bg-ivory/60 px-2 sm:px-4"
             >
-              <div className="w-12 h-12 rounded-xl bg-navy flex items-center justify-center flex-shrink-0">
-                {item.type === 'Diplôme' ? (
-                  <GraduationCap size={22} className="text-gold" />
-                ) : (
-                  <Award size={22} className="text-gold" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <span className="text-xs font-semibold text-gold uppercase tracking-wide">
+              {/* Type & Date */}
+              <div className="md:col-span-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">
                   {item.type}
-                </span>
-                <h3 className="font-semibold text-navy mt-0.5">{item.title}</h3>
-                <p className="text-sm text-navy/60 mt-1">{item.issuer}</p>
+                </p>
                 {item.date && (
-                  <p className="text-xs text-navy/50 mt-1">{item.date}</p>
-                )}
-                {item.note && (
-                  <p className="text-xs text-navy/40 mt-2">{item.note}</p>
+                  <p className="text-xs text-ink-muted mt-1 tabular-nums">{item.date}</p>
                 )}
               </div>
-              {item.pdf && (
-                <a
-                  href={item.pdf}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-navy border border-navy/20 rounded-lg hover:bg-navy hover:text-white transition-colors flex-shrink-0"
-                >
-                  <FileCheck size={14} />
-                  PDF
-                </a>
-              )}
+
+              {/* Title & Issuer */}
+              <div className="md:col-span-7">
+                <h3 className="font-display text-xl font-semibold text-navy leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-ink/75 mt-1">
+                  {item.issuer}
+                  {item.note && (
+                    <>
+                      <span aria-hidden="true"> · </span>
+                      <span className="text-ink-muted">{item.note}</span>
+                    </>
+                  )}
+                </p>
+              </div>
+
+              {/* PDF Action */}
+              <div className="md:col-span-2 flex md:justify-end">
+                {item.pdf ? (
+                  <a
+                    href={item.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-navy border border-navy/25 rounded-sm hover:bg-navy hover:text-ivory transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    Certificat PDF
+                    <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <span className="text-xs text-ink-muted font-medium">
+                    Diplôme d&apos;État / Universitaire
+                  </span>
+                )}
+              </div>
             </div>
           ))}
         </div>

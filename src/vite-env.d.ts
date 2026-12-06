@@ -5,7 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_CONTACT_PHONE: string
   readonly VITE_CONTACT_LINKEDIN: string
   readonly VITE_CONTACT_LOCATION: string
-  readonly VITE_FORMSPREE_ENDPOINT: string
   readonly VITE_RECAPTCHA_SITE_KEY: string
 }
 

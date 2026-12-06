@@ -1,79 +1,162 @@
-import { ArrowDown } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDownRight, Download, User } from 'lucide-react'
 
-export default function Hero() {
+interface HeroProps {
+  onOpenCV: () => void
+}
+
+const executiveHighlights = [
+  {
+    label: 'Formation',
+    value: 'Licence Professionnelle',
+    detail: "Création d'entreprise & gestion des projets",
+  },
+  {
+    label: 'Distinction académique',
+    value: '14,45 / 20 · Mention TB',
+    detail: '2e de promotion · Les Cours Sonou',
+  },
+  {
+    label: 'Expériences terrain',
+    value: '4 Missions & Stages',
+    detail: 'ABTE · IFE AFRICA · SOS Villages · AGRECO',
+  },
+  {
+    label: 'Formations continues',
+    value: '5 Certifications',
+    detail: 'Gestion de projet & Product Management',
+  },
+]
+
+export default function Hero({ onOpenCV }: HeroProps) {
+  const [imgError, setImgError] = useState(false)
+
   return (
     <section
       id="accueil"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-navy"
+      className="relative bg-navy text-ivory pt-24 md:pt-28 pb-14 md:pb-20 overflow-hidden"
     >
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Geometric shapes */}
-        <div className="absolute top-20 left-10 w-72 h-72 border border-gold/10 rounded-full" />
-        <div className="absolute top-40 left-32 w-48 h-48 border border-gold/5 rounded-full" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 border border-gold/10 rounded-full" />
-        <div className="absolute bottom-40 right-40 w-64 h-64 border border-gold/5 rounded-full" />
+      {/* Subtle architectural hairline backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage: `linear-gradient(to right, #B89352 1px, transparent 1px), linear-gradient(to bottom, #B89352 1px, transparent 1px)`,
+          backgroundSize: '88px 88px',
+        }}
+      />
 
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(198,161,91,0.5) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(198,161,91,0.5) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px',
-          }}
-        />
+      <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
+        {/* Split-Screen Editorial Hero */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-4 md:pt-8 pb-12 md:pb-16">
+          {/* Left Column: Typographic Hierarchy */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gold mb-5">
+              Gestion de projets · Entrepreneuriat · Développement territorial
+            </p>
 
-        {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-full h-1/3 bg-gradient-to-b from-navy-dark/50 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-navy-dark/50 to-transparent" />
-      </div>
+            <h1
+              className="font-display font-semibold text-ivory tracking-tight leading-[1.03] mb-4"
+              style={{
+                fontSize: 'clamp(2.75rem, 5.2vw, 4.5rem)',
+                textWrap: 'balance',
+              }}
+            >
+              Franck ADEMON
+            </h1>
 
-      <div className="container-custom relative z-10 text-center px-4">
-        <div className="animate-fade-in">
-          {/* Small label */}
-          <p className="text-gold font-medium tracking-[0.2em] uppercase text-sm mb-6">
-            Portfolio Professionnel
-          </p>
+            <p className="text-sm text-ivory/65 font-medium tracking-wide mb-8">
+              ADEMON OLOUWA-TOBI Franck · Abomey-Calavi, Bénin
+            </p>
 
-          {/* Name */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
-            ADEMON OLOUWA-TOBI
-            <span className="block text-gold mt-1">Franck</span>
-          </h1>
+            <blockquote className="font-display italic text-xl sm:text-2xl text-ivory/95 leading-snug mb-6 max-w-2xl">
+              « Transformer les idées en projets structurés et les initiatives en opportunités de développement. »
+            </blockquote>
 
-          {/* Title */}
-          <p className="text-white/80 text-sm sm:text-base md:text-lg tracking-wide font-medium mb-8 max-w-2xl mx-auto">
-            GESTION DE PROJETS &nbsp;|&nbsp; ENTREPRENEURIAT &nbsp;|&nbsp; DÉVELOPPEMENT TERRITORIAL
-          </p>
+            <p className="text-ivory/75 text-base leading-relaxed max-w-xl mb-10">
+              Passionné par l&apos;économie, la gestion et le développement, je m&apos;intéresse particulièrement à la
+              conception, à la planification et au suivi des projets contribuant à la création de valeur et à
+              l&apos;amélioration des conditions de vie des communautés.
+            </p>
 
-          {/* Tagline */}
-          <p className="font-display text-xl sm:text-2xl text-white/90 italic max-w-3xl mx-auto mb-6 leading-relaxed">
-            « Transformer les idées en projets structurés et les initiatives en opportunités de développement. »
-          </p>
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-4">
+              <a href="#apropos" className="btn-gold-executive">
+                Consulter le parcours
+                <ArrowDownRight size={17} />
+              </a>
 
-          {/* Intro text */}
-          <p className="text-white/70 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Passionné par l'économie, la gestion et le développement, je m'intéresse particulièrement à la conception,
-            à la planification et au suivi des projets contribuant à la création de valeur et à l'amélioration
-            des conditions de vie des communautés.
-          </p>
+              <button
+                type="button"
+                onClick={onOpenCV}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-transparent text-ivory text-sm font-medium rounded-sm border border-ivory/30 hover:border-gold hover:text-gold transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <Download size={16} />
+                Télécharger le CV
+              </button>
+            </div>
+          </div>
 
-          {/* CTA Button */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#apropos" className="btn-gold">
-              Découvrir mon parcours
-              <ArrowDown size={18} />
-            </a>
+          {/* Right Column: Large Professional Portrait */}
+          <div className="lg:col-span-5 flex items-stretch">
+            <div className="relative w-full min-h-[400px] sm:min-h-[460px] lg:min-h-full border border-gold/30 p-2 bg-navy-light/50">
+              <div className="relative w-full h-full min-h-[384px] sm:min-h-[444px] lg:min-h-full overflow-hidden bg-navy-dark">
+                {!imgError ? (
+                  <img
+                    src="/franck-ademon.png"
+                    alt="Portrait professionnel de Franck ADEMON (ADEMON OLOUWA-TOBI Franck)"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-navy-light to-navy-dark">
+                    <div className="w-16 h-16 rounded-full border border-gold/40 flex items-center justify-center mb-4">
+                      <User size={28} className="text-gold" />
+                    </div>
+                    <p className="font-display text-2xl text-ivory">Franck ADEMON</p>
+                    <p className="text-xs text-ivory/60 mt-1">
+                      Gestion de projets &amp; Entrepreneuriat
+                    </p>
+                  </div>
+                )}
+
+                {/* Measured contrast scrim at bottom */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-dark/90 via-navy-dark/45 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">
+                      Profil Exécutif
+                    </p>
+                    <p className="text-sm text-ivory font-medium mt-0.5">
+                      Création d&apos;entreprise &amp; Gestion des projets
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <a href="#apropos" className="text-white/50 hover:text-gold transition-colors">
-          <ArrowDown size={24} />
-        </a>
+        {/* Full-Width Verified Highlights Strip below Split */}
+        <div className="border-t border-white/15 pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-white/15">
+          {executiveHighlights.map((item, idx) => (
+            <div
+              key={item.label}
+              className={idx === 0 ? 'lg:pr-6' : idx === executiveHighlights.length - 1 ? 'lg:pl-6' : 'lg:px-6'}
+            >
+              <p className="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">
+                {item.label}
+              </p>
+              <p className="font-display text-xl sm:text-2xl font-semibold text-ivory mt-1 tabular-nums">
+                {item.value}
+              </p>
+              <p className="text-xs text-ivory/65 mt-1 leading-relaxed">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

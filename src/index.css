@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --navy: #10243A;
-  --gold: #C6A15B;
-  --soft: #F4F6F8;
+  --navy: #0B1626;
+  --ivory: #FAF8F4;
+  --gold: #B89352;
+  --ink: #121E2E;
 }
 
 html {
@@ -13,69 +14,95 @@ html {
 }
 
 body {
-  @apply font-sans text-navy antialiased bg-white;
+  @apply font-sans text-ink antialiased bg-ivory selection:bg-gold/30 selection:text-navy;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F6F8;
+  background: #FAF8F4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #10243A;
-  border-radius: 4px;
+  background: #152742;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #B89352;
 }
 
-/* Selection */
-::selection {
-  background: #C6A15B;
-  color: #10243A;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer components {
   .section-padding {
     @apply py-20 md:py-28 px-4 sm:px-6 lg:px-8;
   }
-  
+
   .container-custom {
-    @apply max-w-6xl mx-auto;
+    @apply max-w-[1200px] mx-auto;
   }
-  
-  .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 bg-navy text-white font-medium rounded-lg 
-           hover:bg-navy-light transition-all duration-300 shadow-md hover:shadow-lg 
-           hover:-translate-y-0.5;
+
+  .section-kicker {
+    @apply text-xs font-semibold tracking-[0.18em] uppercase text-gold-dark mb-3;
   }
-  
-  .btn-secondary {
-    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-navy text-navy font-medium 
-           rounded-lg hover:bg-navy hover:text-white transition-all duration-300;
-  }
-  
-  .btn-gold {
-    @apply inline-flex items-center gap-2 px-6 py-3 bg-gold text-navy font-semibold rounded-lg 
-           hover:bg-gold-light transition-all duration-300 shadow-md hover:shadow-lg;
-  }
-  
-  .card {
-    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6 
-           hover:shadow-md transition-all duration-300;
-  }
-  
+
   .section-title {
-    @apply font-display text-3xl md:text-4xl font-semibold text-navy mb-4;
+    @apply font-display text-3xl sm:text-4xl md:text-[2.75rem] font-semibold text-navy leading-[1.12] tracking-tight;
+    text-wrap: balance;
   }
-  
-  .section-subtitle {
-    @apply text-gold font-medium tracking-wider uppercase text-sm mb-2;
+
+  .btn-executive {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-navy text-ivory text-sm font-medium
+           rounded-sm border border-navy hover:bg-navy-light transition-colors duration-200 whitespace-nowrap shrink-0
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
   }
-  
-  .gold-line {
-    @apply w-16 h-1 bg-gold rounded-full;
+
+  .btn-executive-outline {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-transparent text-navy text-sm font-medium
+           rounded-sm border border-navy/25 hover:border-navy hover:bg-navy/5 transition-colors duration-200 whitespace-nowrap shrink-0
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  }
+
+  .btn-gold-executive {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-gold text-navy text-sm font-semibold
+           rounded-sm hover:bg-gold-light transition-colors duration-200 whitespace-nowrap shrink-0
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  body > #root > div > header,
+  body > #root > div > main,
+  body > #root > div > footer {
+    display: none !important;
+  }
+  #cv-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #cv-print-toolbar {
+    display: none !important;
+  }
+  #cv-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
