@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Menu, X, Download } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 interface NavbarProps {
   scrolled: boolean
@@ -56,18 +56,6 @@ export default function Navbar({ scrolled }: NavbarProps) {
               {link.label}
             </a>
           ))}
-          <a
-            href="/CV_ADEMON_Franck.pdf"
-            download="CV_ADEMON_Franck.pdf"
-            className={`ml-3 inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
-              scrolled
-                ? 'bg-navy text-white hover:bg-navy-light'
-                : 'bg-gold text-navy hover:bg-gold-light'
-            }`}
-          >
-            <Download size={16} />
-            CV
-          </a>
         </nav>
 
         {/* Mobile toggle */}
@@ -96,15 +84,6 @@ export default function Navbar({ scrolled }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <a
-              href="/CV_ADEMON_Franck.pdf"
-              download="CV_ADEMON_Franck.pdf"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 bg-navy text-white font-semibold rounded-lg"
-            >
-              <Download size={18} />
-              Télécharger mon CV
-            </a>
           </nav>
         </div>
       )}
