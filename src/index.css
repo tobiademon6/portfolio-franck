@@ -78,31 +78,3 @@ body {
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy;
   }
 }
-
-@media print {
-  body {
-    background: #ffffff !important;
-  }
-  body > #root > div > header,
-  body > #root > div > main,
-  body > #root > div > footer {
-    display: none !important;
-  }
-  #cv-print-root {
-    position: static !important;
-    inset: auto !important;
-    background: #ffffff !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-  #cv-print-toolbar {
-    display: none !important;
-  }
-  #cv-print-sheet {
-    box-shadow: none !important;
-    border: none !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-}

@@ -1,9 +1,5 @@
 import { useState } from 'react'
-import { ArrowDownRight, Download, User } from 'lucide-react'
-
-interface HeroProps {
-  onOpenCV: () => void
-}
+import { ArrowDownRight, User } from 'lucide-react'
 
 const executiveHighlights = [
   {
@@ -14,7 +10,7 @@ const executiveHighlights = [
   {
     label: 'Distinction académique',
     value: '14,45 / 20 · Mention TB',
-    detail: '2e de promotion · Les Cours Sonou',
+    detail: 'Institut universitaire Les Cours Sonou',
   },
   {
     label: 'Expériences terrain',
@@ -28,7 +24,7 @@ const executiveHighlights = [
   },
 ]
 
-export default function Hero({ onOpenCV }: HeroProps) {
+export default function Hero() {
   const [imgError, setImgError] = useState(false)
 
   return (
@@ -79,21 +75,12 @@ export default function Hero({ onOpenCV }: HeroProps) {
               l&apos;amélioration des conditions de vie des communautés.
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary CTA */}
             <div className="flex flex-wrap items-center gap-4">
               <a href="#apropos" className="btn-gold-executive">
                 Consulter le parcours
                 <ArrowDownRight size={17} />
               </a>
-
-              <button
-                type="button"
-                onClick={onOpenCV}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-transparent text-ivory text-sm font-medium rounded-sm border border-ivory/30 hover:border-gold hover:text-gold transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <Download size={16} />
-                Télécharger le CV
-              </button>
             </div>
           </div>
 

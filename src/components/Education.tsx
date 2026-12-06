@@ -41,7 +41,7 @@ export default function Education() {
               </h3>
 
               {/* Academic Distinctions — Clean Hairline Metrics */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-ivory-border divide-y sm:divide-y-0 sm:divide-x divide-ivory-border mb-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-ivory-border divide-y sm:divide-y-0 sm:divide-x divide-ivory-border mb-10">
                 <div className="py-5 sm:pr-6">
                   <p className="font-display text-3xl sm:text-4xl font-semibold text-navy tabular-nums">
                     14,45<span className="text-lg text-ink-muted font-normal"> / 20</span>
@@ -50,20 +50,12 @@ export default function Education() {
                     Moyenne L3
                   </p>
                 </div>
-                <div className="py-5 sm:px-6">
+                <div className="py-5 sm:pl-6">
                   <p className="font-display text-3xl sm:text-4xl font-semibold text-navy">
                     Très Bien
                   </p>
                   <p className="text-xs text-ink-muted uppercase tracking-wider mt-1">
                     Mention soutenance
-                  </p>
-                </div>
-                <div className="py-5 sm:pl-6">
-                  <p className="font-display text-3xl sm:text-4xl font-semibold text-navy tabular-nums">
-                    2<sup className="text-base">e</sup>
-                  </p>
-                  <p className="text-xs text-ink-muted uppercase tracking-wider mt-1">
-                    De promotion
                   </p>
                 </div>
               </div>

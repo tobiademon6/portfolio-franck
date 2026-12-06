@@ -6,7 +6,7 @@ const items = [
     title: "Licence professionnelle en Création d'entreprise et gestion des projets",
     issuer: 'Institut universitaire Les Cours Sonou',
     date: 'Formation supérieure principale',
-    note: 'Moyenne L3 : 14,45/20 · Mention Très Bien · 2e de promotion',
+    note: 'Moyenne L3 : 14,45/20 · Mention Très Bien',
     pdf: '',
   },
   {
