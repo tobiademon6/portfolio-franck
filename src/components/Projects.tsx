@@ -6,7 +6,6 @@ import {
   PieChart,
   CheckCircle,
   Lightbulb,
-  Plus,
 } from 'lucide-react'
 
 const project = {
@@ -126,17 +125,6 @@ export default function Projects() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Placeholder for future projects */}
-        <div className="mt-8 border-2 border-dashed border-gray-200 rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-full bg-soft flex items-center justify-center mx-auto mb-4">
-            <Plus size={24} className="text-navy/40" />
-          </div>
-          <p className="text-navy/50 font-medium">Espace réservé pour de futurs projets</p>
-          <p className="text-navy/40 text-sm mt-1">
-            Cette section pourra accueillir d'autres réalisations professionnelles et académiques.
-          </p>
         </div>
       </div>
     </section>
