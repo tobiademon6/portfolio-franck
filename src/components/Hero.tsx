@@ -1,4 +1,4 @@
-import { ArrowDown, Download } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 
 export default function Hero() {
   return (
@@ -59,15 +59,11 @@ export default function Hero() {
             des conditions de vie des communautés.
           </p>
 
-          {/* CTA Buttons */}
+          {/* CTA Button */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="#apropos" className="btn-gold">
               Découvrir mon parcours
               <ArrowDown size={18} />
-            </a>
-            <a href="#cv" className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/30 text-white font-medium rounded-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300">
-              <Download size={18} />
-              Télécharger mon CV
             </a>
           </div>
         </div>
