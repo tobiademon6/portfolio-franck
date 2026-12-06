@@ -31,15 +31,6 @@ export default function Hero() {
 
       <div className="container-custom relative z-10 text-center px-4">
         <div className="animate-fade-in">
-          {/* Photo */}
-          <img
-            src="/franck-ademon.png"
-            alt="Franck Ademon, gestionnaire de projets"
-            width="176"
-            height="176"
-            className="w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-8 rounded-full object-cover border-4 border-gold shadow-2xl"
-          />
-
           {/* Small label */}
           <p className="text-gold font-medium tracking-[0.2em] uppercase text-sm mb-6">
             Portfolio Professionnel
